@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  color: #eafaef;
+  background: #101b19;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+main { width: min(100% - 2rem, 61rem); margin: 3rem auto; }
+header { margin-bottom: 2rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -.045em; }
+h2 { font-size: 1.15rem; }
+header p, #format { color: #a8c5bc; margin-top: .55rem; }
+.panel { background: #172824; border: 1px solid #395b51; border-radius: 1.1rem; padding: clamp(1rem, 3vw, 1.5rem); margin-bottom: 1rem; }
+.source-controls, .chart-header { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.source-controls { margin-top: .8rem; }
+.chart-header h2 { margin-right: auto; }
+button, select, input { font: inherit; }
+input { max-width: 100%; }
+button, select, input::file-selector-button { border: 1px solid #619788; border-radius: .5rem; background: #233d36; color: #eafaef; padding: .38rem .65rem; cursor: pointer; }
+button:hover, select:hover, input::file-selector-button:hover { background: #335b4d; }
+:focus-visible { outline: 2px solid #aef3cc; outline-offset: 3px; }
+#format { font-size: .875rem; overflow-wrap: anywhere; }
+.status { margin-top: .65rem; min-height: 1.55em; color: #aef3cc; }
+.status.error { color: #ffc0a3; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.stats div { background: #101d19; padding: .65rem; border-radius: .55rem; }
+dt { color: #a8c5bc; font-size: .85rem; }
+dd { margin: 0; font-size: clamp(1rem, 3.5vw, 1.5rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.plot { height: clamp(14rem, 40vw, 21rem); }
+canvas { display: block; width: 100%; height: 100%; }
+summary { cursor: pointer; margin-top: .85rem; }
+.table-wrap { max-height: 22rem; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .35rem; border-bottom: 1px solid #395b51; }
+th { color: #a8c5bc; }
+@media (max-width: 37rem) { main { margin-top: 1.6rem; } .source-controls label { width: 100%; } }

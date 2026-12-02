@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Log Explorer</title>
+  <meta name="description" content="Inspect temperature and humidity readings from a CSV file in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sensor-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sensor Log Explorer</h1>
+      <p>Plot temperature and humidity over time. CSV files stay in your browser.</p>
+    </header>
+    <section class="panel" aria-labelledby="source-heading">
+      <h2 id="source-heading">Data source</h2>
+      <div class="source-controls">
+        <label for="file">Open a CSV file</label>
+        <input id="file" type="file" accept=".csv,text/csv" aria-describedby="format">
+        <button id="sample" type="button">Load sample</button>
+      </div>
+      <p id="format">Required header <code>timestamp,temperature_c,humidity_pct</code></p>
+      <p class="status" id="status" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="chart-heading">
+      <div class="chart-header">
+        <h2 id="chart-heading">Readings over time</h2>
+        <label for="metric">Metric</label>
+        <select id="metric">
+          <option value="temperature">Temperature (°C)</option>
+          <option value="humidity">Humidity (%)</option>
+        </select>
+      </div>
+      <dl class="stats" id="stats"></dl>
+      <div class="plot"><canvas id="chart" role="img" aria-label="Sensor readings chart"></canvas></div>
+      <details>
+        <summary id="table-heading">View readings</summary>
+        <div class="table-wrap">
+          <table aria-labelledby="table-heading">
+            <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Temperature (°C)</th><th scope="col">Humidity (%)</th></tr></thead>
+            <tbody id="readings"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
